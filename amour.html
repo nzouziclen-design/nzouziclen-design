@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Pluie d'amour pour Felicia 💖</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  .container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 5vw; /* responsive sur mobile */
+    animation: fall linear infinite;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .message {
+    position: absolute;
+    font-size: 6vw;
+    font-weight: bold;
+    color: #ff2d95;
+    text-shadow: 0 0 5px #ff2d95, 0 0 10px #ff2d95;
+    pointer-events: none;
+    user-select: none;
+    animation: float linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(-10vh); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+  }
+
+  iframe {
+    display: none;
+  }
+
+  /* Bouton pour activer le son sur mobile */
+  #playBtn {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 14px 28px;
+    background: #ff2d95;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 5vw;
+    z-index: 1000;
+  }
+</style>
+</head>
+<body>
+<div class="container" id="container"></div>
+
+<!-- Musique via YouTube -->
+<iframe id="ytplayer" type="text/html" width="0" height="0"
+  src="https://www.youtube.com/embed/2KmtSK6HwEw?autoplay=1&loop=1&playlist=2KmtSK6HwEw&controls=0&mute=1"
+  frameborder="0"></iframe>
+
+<!-- Bouton pour activer le son sur mobile -->
+<button id="playBtn">🔊 Activer la musique</button>
+
+<script>
+const container = document.getElementById('container');
+const heartsList = ["❤","💖","💕","❣","💘","💝","💗","🩷"];
+const TOTAL_HEARTS = 150;
+const TOTAL_MESSAGES = 30;
+
+// Générer les cœurs
+for(let i=0;i<TOTAL_HEARTS;i++){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.textContent = heartsList[Math.floor(Math.random()*heartsList.length)];
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = (3 + Math.random()*5) + "vw";
+  h.style.animationDuration = (5 + Math.random()*10) + "s";
+  h.style.animationDelay = (Math.random()*10) + "s";
+  container.appendChild(h);
+}
+
+// Générer les messages
+for(let i=0;i<TOTAL_MESSAGES;i++){
+  const m = document.createElement('div');
+  m.className = 'message';
+  m.textContent = "Je t'aime Felicia";
+  m.style.left = Math.random() * 80 + "vw";
+  m.style.fontSize = (4 + Math.random()*4) + "vw";
+  m.style.animationDuration = (8 + Math.random()*12) + "s";
+  m.style.animationDelay = (Math.random()*10) + "s";
+  container.appendChild(m);
+}
+
+// Activer le son sur mobile
+const playBtn = document.getElementById('playBtn');
+playBtn.addEventListener('click', () => {
+  const iframe = document.getElementById('ytplayer');
+  const src = iframe.src;
+  iframe.src = src.replace("&mute=1", "&mute=0"); // active le son
+  playBtn.style.display = 'none';
+});
+</script>
+</body>
+</html>
